@@ -1,0 +1,22 @@
+services:
+
+  linkfree:
+    build:
+      context: src
+      dockerfile: ../Dockerfile
+      target: dev
+    container_name: linkfree
+    image: webofmars/linkfree
+    ports:
+      - 3000:3000
+    volumes:
+      - ./profile.json:/app/data/profile.json:ro
+
+  postgresql:
+    image: postgres:17
+    volumes:
+      - ./src/scripts/:/docker-entrypoint-initdb.d/:ro
+    environment:
+      POSTGRES_DB: linkfree
+      POSTGRES_PASSWORD: changeme
+      POSTGRES_USER: linkfree
